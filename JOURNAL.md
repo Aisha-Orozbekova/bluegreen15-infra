@@ -14,3 +14,7 @@ Backends run as svc_15, not root, so a hacked app gets minimal rights.
 The active color is one line in /etc/nginx/bluegreen15/active.conf (upstream active15), included at http level in the site file.
 app.st15.lab -> active15; canary.st15.lab -> always green, but 403 without header X-Release-Track: green.
 Every response has X-Student-ID: st15 and X-Upstream ($upstream_addr); "always" adds headers even to the 403 response.
+## Level 4 - switch.sh
+Script switches to the other color or to blue/green, logs SWITCH/NOOP/FAIL in /var/log/deploy_15.log, exit codes 0/1/2.
+ProblemaL: exit code of a for loop is the code of the last command (sleep = 0), so I used a flag variable ok for the health check and tested the FAIL path stopping blue15.
+I use "systemctl reload nginx", never restart: reload starts new workers with the new config while old workers finish current reqquests, so no connection is dropped; restart stops nginx completely (errors for users) and if the config were broken nginx would not start again.
