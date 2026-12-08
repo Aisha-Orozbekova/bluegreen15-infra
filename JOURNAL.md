@@ -9,3 +9,8 @@ Fix: worked in the text console, set static IP 192.168.0.215 with nmcli, then co
 Created system user svc_15 without login shell and two units blue15/green15 (ports 8115/8215) with Restart=on-failure, enabled at boot.
 Tested kill -9 on the main PID: systemd restarted the service in about 1 second with a new PID 4336 -> 4377 (seen in journalctl).
 Backends run as svc_15, not root, so a hacked app gets minimal rights.
+
+## Level 3 – Switchable Nginx routing
+The active color is one line in /etc/nginx/bluegreen15/active.conf (upstream active15), included at http level in the site file.
+app.st15.lab -> active15; canary.st15.lab -> always green, but 403 without header X-Release-Track: green.
+Every response has X-Student-ID: st15 and X-Upstream ($upstream_addr); "always" adds headers even to the 403 response.
