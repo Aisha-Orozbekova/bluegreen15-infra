@@ -18,3 +18,7 @@ Every response has X-Student-ID: st15 and X-Upstream ($upstream_addr); "always" 
 Script switches to the other color or to blue/green, logs SWITCH/NOOP/FAIL in /var/log/deploy_15.log, exit codes 0/1/2.
 ProblemaL: exit code of a for loop is the code of the last command (sleep = 0), so I used a flag variable ok for the health check and tested the FAIL path stopping blue15.
 I use "systemctl reload nginx", never restart: reload starts new workers with the new config while old workers finish current reqquests, so no connection is dropped; restart stops nginx completely (errors for users) and if the config were broken nginx would not start again.
+## Level 5 - Zero-downtime proof
+Ran 300 requests in terminal 1 and switched twice in terminal 2: result non-200: 0.
+Problem: first I typed ["$c" = 200 ] without a space after "[" and got "command not found" - "[" is a command and needs spaces.
+Safety net: stopped the idle color, switch.sh returned exit 1 and app.st15.lab kept answering from the active color.
