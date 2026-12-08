@@ -26,3 +26,6 @@ Safety net: stopped the idle color, switch.sh returned exit 1 and app.st15.lab k
 User deploy15 has no password and logs in only with my SSH key (ed25519, created on Windows with ssh-keygen); sudoers file made with visudo -f allows only /opt/deploy15/switch.sh as root without password.
 "ssh deploy15@192.168.0.215 sudo /opt/deploy15/switch.sh" switches the release from Windows; "sudo cat /etc/shadow" is refused.
 switch.sh must not be writable by deploy15: it runs as root, so if deploy15 could edit it, he could add any command and get full root access.
+
+## Level 7 - Version control
+Repo ~/bluegreen15-infra with copies of all configs, the script, sudoers line, README and this journal; one commit per level and tag v1.0.
