@@ -1,0 +1,1 @@
+deploy15 ALL=(root) NOPASSWD: /opt/deploy15/switch.sh

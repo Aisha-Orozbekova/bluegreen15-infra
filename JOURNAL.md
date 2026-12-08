@@ -22,3 +22,7 @@ I use "systemctl reload nginx", never restart: reload starts new workers with th
 Ran 300 requests in terminal 1 and switched twice in terminal 2: result non-200: 0.
 Problem: first I typed ["$c" = 200 ] without a space after "[" and got "command not found" - "[" is a command and needs spaces.
 Safety net: stopped the idle color, switch.sh returned exit 1 and app.st15.lab kept answering from the active color.
+## Level 6 - Remote deploy over SSH
+User deploy15 has no password and logs in only with my SSH key (ed25519, created on Windows with ssh-keygen); sudoers file made with visudo -f allows only /opt/deploy15/switch.sh as root without password.
+"ssh deploy15@192.168.0.215 sudo /opt/deploy15/switch.sh" switches the release from Windows; "sudo cat /etc/shadow" is refused.
+switch.sh must not be writable by deploy15: it runs as root, so if deploy15 could edit it, he could add any command and get full root access.
